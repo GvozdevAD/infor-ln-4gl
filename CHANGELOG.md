@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Folding no longer swallows blank lines between functions/sections, so collapsed functions stay visually separated.
+- Skip 4GL diagnostics on Infor Differences ed-reports (false unclosed `select` / caret noise on hunk text).
+- `#define` continuation lint: treat following macro/function calls as define enders (e.g. after `dynv.parameters.*`).
 
 
 ## [1.0.1] - 2026-10-09

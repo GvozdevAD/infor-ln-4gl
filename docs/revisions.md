@@ -36,6 +36,8 @@ Setting `ln-4gl.revisions.defaultMode`: `ask` (default) | `sideBySide` | `inline
 
 Sanitized sample report (no real VRC / logins): `examples/differences.ed.bc`.
 
+4GL diagnostics (unclosed `select`, missing `^`, …) are skipped on files that parse as Differences reports — hunk text is not a complete script.
+
 ### From two View Revision copies
 
 1. View Revision → Save As `script_rev_old.bc`, close the tab (so BECS can continue).

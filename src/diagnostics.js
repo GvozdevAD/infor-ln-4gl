@@ -1,8 +1,5 @@
 const vscode = require("vscode");
-const { analyzeDocument } = require("./blocks");
-const { analyzeBrackets } = require("./brackets");
-const { analyzeContinuation } = require("./continuation");
-const { analyzeDalUiOverlap } = require("./dal-ui-overlap");
+const { collectIssues } = require("./lint-collect");
 
 /** @type {vscode.DiagnosticCollection | undefined} */
 let collection;
@@ -26,27 +23,15 @@ function refresh(document) {
     return;
   }
 
-  const strictComments = cfg.get("diagnostics.strictComments", true);
-  const duplicateCase = cfg.get("diagnostics.duplicateCase", true);
-  const deprecatedLongIf = cfg.get("diagnostics.deprecatedLongIf", true);
-  const brackets = cfg.get("diagnostics.brackets", true);
-  const continuation = cfg.get("diagnostics.continuation", true);
-  const dalUiOverlap = cfg.get("diagnostics.dalUiOverlap", true);
   const text = document.getText();
-  const issues = analyzeDocument(text, {
-    strictComments,
-    duplicateCase,
-    deprecatedLongIf,
+  const issues = collectIssues(text, {
+    strictComments: cfg.get("diagnostics.strictComments", true),
+    duplicateCase: cfg.get("diagnostics.duplicateCase", true),
+    deprecatedLongIf: cfg.get("diagnostics.deprecatedLongIf", true),
+    brackets: cfg.get("diagnostics.brackets", true),
+    continuation: cfg.get("diagnostics.continuation", true),
+    dalUiOverlap: cfg.get("diagnostics.dalUiOverlap", true),
   });
-  if (brackets) {
-    issues.push(...analyzeBrackets(text));
-  }
-  if (continuation) {
-    issues.push(...analyzeContinuation(text));
-  }
-  if (dalUiOverlap) {
-    issues.push(...analyzeDalUiOverlap(text));
-  }
   /** @type {vscode.Diagnostic[]} */
   const diags = issues.map((issue) => {
     const range = new vscode.Range(
@@ -125,4 +110,9 @@ function deactivateDiagnostics() {
   }
 }
 
-module.exports = { activateDiagnostics, deactivateDiagnostics, refresh };
+module.exports = {
+  activateDiagnostics,
+  deactivateDiagnostics,
+  refresh,
+  collectIssues,
+};
