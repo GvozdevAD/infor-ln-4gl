@@ -26,7 +26,13 @@ const DEFINE_ENDERS = [
  */
 function isDefineEnder(bare) {
   const lower = bare.toLowerCase();
-  return DEFINE_ENDERS.some((pat) => pat.test(lower));
+  if (DEFINE_ENDERS.some((pat) => pat.test(lower))) {
+    return true;
+  }
+  // In Baan, a #define continues only on lines that start with '^'.
+  // A following macro/function call is a new statement (common after
+  // dynv.parameters.* defines), not a forgotten caret.
+  return /^[a-zA-Z_][\w.]*\s*\(/.test(bare);
 }
 
 /**

@@ -72,6 +72,22 @@ describe("analyzeContinuation", () => {
     assert.ok(issues.some((i) => i.code === "ln-4gl.caretDefine"));
   });
 
+  it("allows macro call after ^-continued #define", () => {
+    const text =
+      "#define dynv.parameters.TFlex.KdIssued(params.func)\n" +
+      "^	params.func(byVal, IdInfor, tcpdno)\n" +
+      "^	params.func(byVal, VidZaprosa, zcwsg.long)\n" +
+      "DYNAMIC.INVOKE.FUNCTION.DECLARATION(TFlex.KdIssued)\n" +
+      "{\n" +
+      "	return(0)\n" +
+      "}\n";
+    const issues = analyzeContinuation(text);
+    assert.equal(
+      issues.filter((i) => i.code === "ln-4gl.caretDefine").length,
+      0,
+    );
+  });
+
   it("flags unclosed string at EOF", () => {
     const text = 'message("oops\n';
     const issues = analyzeContinuation(text);
