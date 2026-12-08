@@ -34,6 +34,8 @@ Setting `ln-4gl.revisions.defaultMode`: `ask` (default) | `sideBySide` | `inline
 2. Open the report in VS Code / Cursor.
 3. Run **Review Revisions…** → current file → Side by side or Inline.
 
+Sanitized sample report (no real VRC / logins): `examples/differences.ed.bc`.
+
 ### From two View Revision copies
 
 1. View Revision → Save As `script_rev_old.bc`, close the tab (so BECS can continue).

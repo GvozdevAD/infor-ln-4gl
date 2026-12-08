@@ -1,0 +1,36 @@
+13,20d12
+< |*    Rev.No. 6  xxB61C25devl  10 Jan 25 alice
+< |* demo ticket DEMO-100
+< |*    Rev.No. 7  xxB61C25devl  11 Jan 25 alice
+< |* demo ticket DEMO-100
+< |*    Rev.No. 8  xxB61C25devl  11 Jan 25 alice
+< |* demo ticket DEMO-100
+< |*    Rev.No. 9  xxB61C25devl  12 Jan 25 bob
+< |* demo ticket DEMO-100
+126a19,22
+|*    Rev.No. 14  xxB61C25devl  09 Sep 25 bob
+|* Replace empty drawing number fallback
+|*    Rev.No. 15  xxB61C25devl  18 Sep 25 carol
+|* Show full item name in report
+131c31
+< #ident "@(#)xxdemo0001  xxB61C25devl  host-demo  Rev.No. 13  20 Apr 25  alice"
+#ident "@(#)xxdemo0001  xxB61C25devl  host-demo  Rev.No. 15  18 Sep 25  carol"
+240c140,142
+< select titem001.efdt:l.efdt, titem001.dnbr:l.dnbr, titem001.dsca:l.dsca, titem001.name:l.name
+select titem001.efdt:l.efdt,
+    case when trim(titem001.dnbr) = "" then titem001.alts else titem001.dnbr endcase:l.dnbr,
+    titem001.dsca:l.dsca, titem001.name:l.name
+262,263c164,165
+<         l.font = xmlNewDataElement("SPAN", "; Name: ", l.div)
+<         l.font = xmlNewDataElement("B", str$(l.dsca), l.div)
+    l.font = xmlNewDataElement("SPAN", "; Full name: ", l.div)
+    l.font = xmlNewDataElement("B", str$(l.name), l.div)
+585c489
+< join told010 old on old.mitm = tnew010.mitm and old.sitm = tnew010.sitm and old.bmrv = :i.old_bmrv
+    join told010 old on old.mitm = tnew010.mitm and old.sitm = tnew010.sitm and old.bmrv = :i.old_bmrv and old.pono = tnew010.pono
+597c501
+<         l.col = xmlNewDataElement("TD", str$(l.qana), l.row)
+        l.col = xmlNewDataElement("TD", str$(l.old_qana), l.row)
+600c504
+<         l.font = xmlNewDataElement("FONT", str$(l.old_qana), l.col)
+            l.font = xmlNewDataElement("FONT", str$(l.qana), l.col)

@@ -1,14 +1,14 @@
 19c19,21
-< |*    Rev.No. 45  nfB61C25devl  20 Окт 25 turin
+< |*    Rev.No. 45  xxB61C25devl  20 Oct 25 alice
 ---
-> |*    Rev.No. 57  nfB61C25devl  27 Ноя 25 vyazovoy
-> |* https://example.local/browse/INFORNM-81
-> |*    Rev.No. 46  nfB61C25devl  15 Янв 26 turin
+> |*    Rev.No. 57  xxB61C25devl  27 Nov 25 bob
+> |* https://example.local/browse/DEMO-81
+> |*    Rev.No. 46  xxB61C25devl  15 Jan 26 alice
 21c29,30
-< #ident "@(#)demo  nfB61C25devl  Rev.No. 48  barkov_f"
+< #ident "@(#)demo  xxB61C25devl  Rev.No. 48  carol"
 ---
-> #ident "@(#)demo  nfB61C25devl  Rev.No. 57  vyazovoy"
-> #ident "@(#)demo  nfB61C26devl  Rev.No. 7  barkov_f"
+> #ident "@(#)demo  xxB61C25devl  Rev.No. 57  bob"
+> #ident "@(#)demo  xxB61C26devl  Rev.No. 7  carol"
 52a62,64
 > function extern long demo.import.multilink(
 >   domain zcwsg.xml    i.node)
@@ -17,8 +17,8 @@
 <
 ---
 >  
->   domain nfidtf l.site.tflex
+>   domain tcitem l.site.demo
 >  
 272,273d426
-<   if l.sitm (10;5)="D2302" then
+<   if l.sitm (10;5)="X2302" then
 <   l.opno =10

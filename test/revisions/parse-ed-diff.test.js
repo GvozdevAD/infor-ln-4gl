@@ -33,7 +33,7 @@ describe("tryParseEdDiff", () => {
     assert.equal(report.hunks[0].newLines.length, 3);
     assert.match(report.hunks[0].oldLines[0], /Rev\.No\. 45/);
     assert.match(report.hunks[0].newLines[0], /Rev\.No\. 57/);
-    assert.match(report.hunks[0].newLines[0], /vyazovoy/);
+    assert.match(report.hunks[0].newLines[0], /bob/);
 
     assert.equal(report.hunks[2].op, "a");
     assert.equal(report.hunks[2].oldLines.length, 0);
